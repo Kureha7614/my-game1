@@ -17,7 +17,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
     const double step = 1000000.0 / 60.0;
     LONGLONG previousTime = GetNowHiPerformanceCount();
     double accumulated = 0.0;
-    while (ProcessMessage() == 0 && CheckHitKey(KEY_INPUT_ESCAPE) == 0)
+    while (ProcessMessage() == 0 && CheckHitKey(KEY_INPUT_ESCAPE) == 0 && game.GetIsQuit() == 0)
     {
         const LONGLONG now = GetNowHiPerformanceCount();
         double elapsed = static_cast<double>(now - previousTime);

@@ -1,8 +1,13 @@
 #include "Game.h"
 
+bool Game::GetIsQuit() const
+{
+	return IsQuit;
+}
+
 void Game::SetTitol(Titol titol)
 {
-this->titol = titol; 
+	this->titol = titol; 
 }
 
 void Game::Load()
@@ -29,34 +34,82 @@ void Game::Load()
 void Game::Draw()
 {
 	background.Draw();
-	for (int i = 0; i < grounds.size(); i++)
+	if (titol == Gametitol)
 	{
-		grounds[i].Draw(camera.GetY());
+		// 文字を見やすくするため、後ろに半透明の黒い板を敷く。
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, 150);
+		DrawBox(120, 220, 340, 490, GetColor(0, 0, 0), TRUE);
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+		DrawString(160, 250, "クローバージャンプ", GetColor(255, 255, 255));   
+		DrawString(160, 350, "スタート", GetColor(0, 255, 0));  
+		DrawString(160, 450, "やめる", GetColor(0, 255, 0)); 
+
+		if (selectedButton == 1)
+		{
+			DrawString(140, 450, "→", GetColor(255, 255, 255));
+		}
+		else if (selectedButton == 0)
+		{
+			DrawString(140, 350, "→", GetColor(255, 255, 255));
+		}
 	}
-	character.Draw(camera.GetY());
+	else if (titol == GameScene)
+	{
+		for (int i = 0; i < grounds.size(); i++)
+		{
+			grounds[i].Draw(camera.GetY());
+		}
+		character.Draw(camera.GetY());
+	}
+	
 }
 
 void Game::Update()
 {
-	character.Update();
-	// 着地で位置と動作が変わるため、アニメーションとカメラは判定後に更新する。
-	for (int i = 0; i < grounds.size(); i++)
+	if (titol == Gametitol)
 	{
-		character.CheckLanding(grounds[i].GetLeft(), grounds[i].GetRight(), grounds[i].GetTop());
-		if (character.GetIsOnGround() == true)
+		// W・S で選ぶ
+		if (CheckHitKey(KEY_INPUT_W))
 		{
-			if (grounds[i].GetTop() < lastLandedTop)
-			{
-				Ground ground;
-				ground.Load();
-				highestGroundY = highestGroundY - (150 + GetRand(60));
-				ground.SetPosition(GetRand(280), highestGroundY);
-				grounds.push_back(ground);
-				lastLandedTop = grounds[i].GetTop();
-			}
-			break;
+			selectedButton = 0;
+		}
+		else if (CheckHitKey(KEY_INPUT_S))
+		{
+			selectedButton = 1;
+		}
+
+		// Enter で決定する
+		if (CheckHitKey(KEY_INPUT_RETURN) && selectedButton == 0)
+		{
+			titol = GameScene;
+		}
+		else if (CheckHitKey(KEY_INPUT_RETURN) && selectedButton == 1)
+		{
+			IsQuit = true;
 		}
 	}
-    character.UpdateAnimation();
-	camera.Update(character.GetX(), character.GetY());
+	else if (titol == GameScene)
+	{
+		character.Update();
+		// 着地で位置と動作が変わるため、アニメーションとカメラは判定後に更新する。
+		for (int i = 0; i < grounds.size(); i++)
+		{
+			character.CheckLanding(grounds[i].GetLeft(), grounds[i].GetRight(), grounds[i].GetTop());
+			if (character.GetIsOnGround() == true)
+			{
+				if (grounds[i].GetTop() < lastLandedTop)
+				{
+					Ground ground;
+					ground.Load();
+					highestGroundY = highestGroundY - (150 + GetRand(60));
+					ground.SetPosition(GetRand(280), highestGroundY);
+					grounds.push_back(ground);
+					lastLandedTop = grounds[i].GetTop();
+				}
+				break;
+			}
+		}
+		character.UpdateAnimation();
+		camera.Update(character.GetX(), character.GetY());
+	}
 }

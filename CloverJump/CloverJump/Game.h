@@ -16,6 +16,7 @@ private:
 	float lastLandedTop = 0;
 	int highestGroundY = 0;	
 	int selectedButton = 0;
+	bool IsQuit = false;
 public:
 	enum Titol
 	{
@@ -23,10 +24,11 @@ public:
 		GameScene,
 		GameOver
 	};
-	Titol titol;
+	Titol titol = Gametitol;
 	void SetTitol(Titol titol);
 	void Load();
 	void Draw();
 	void Update();
+	bool GetIsQuit() const;
 };
 
