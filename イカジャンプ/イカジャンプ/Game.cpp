@@ -8,14 +8,27 @@ this->titol = titol;
 void Game::Load()
 {
 	background.Load();
-	ground.Load();
+	Ground first;
+	first.Load();
+	first.SetPosition(140, 750);
+	grounds.push_back(first);
+	for (int i = 0; i < 3; i++)
+	{
+		Ground ground;
+		ground.Load();
+		ground.SetPosition(GetRand(280), 750 - 200 * (i + 1));
+		grounds.push_back(ground);
+	}
 	character.Load();
 }
 
 void Game::Draw()
 {
 	background.Draw();
-	ground.Draw(camera.GetY());
+	for (int i = 0; i < 4; i++)
+	{
+		grounds[i].Draw(camera.GetY());
+	}
 	character.Draw(camera.GetY());
 }
 
@@ -23,7 +36,7 @@ void Game::Update()
 {
 	character.Update();
 	// 着地で位置と動作が変わるため、アニメーションとカメラは判定後に更新する。
-	character.CheckLanding(ground.GetLeft(), ground.GetRight(), ground.GetTop());
+	character.CheckLanding(grounds[0].GetLeft(), grounds[0].GetRight(), grounds[0].GetTop());
     character.UpdateAnimation();
 	camera.Update(character.GetX(), character.GetY());
 }
