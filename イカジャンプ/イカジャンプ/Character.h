@@ -33,4 +33,5 @@ public:
     int GetX() const;
     float GetY() const;
     bool GetIsGameOver() const;
+    bool GetIsOnGround()const;
 };

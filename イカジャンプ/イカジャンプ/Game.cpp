@@ -11,12 +11,14 @@ void Game::Load()
 	Ground first;
 	first.Load();
 	first.SetPosition(140, 750);
+	int lastY = 750;
 	grounds.push_back(first);
 	for (int i = 0; i < 3; i++)
 	{
 		Ground ground;
 		ground.Load();
-		ground.SetPosition(GetRand(280), 750 - 200 * (i + 1));
+		lastY = lastY - (150 + GetRand(60));
+		ground.SetPosition(GetRand(280), lastY);
 		grounds.push_back(ground);
 	}
 	character.Load();
@@ -39,6 +41,10 @@ void Game::Update()
 	for (int i = 0; i < 4; i++)
 	{
 		character.CheckLanding(grounds[i].GetLeft(), grounds[i].GetRight(), grounds[i].GetTop());
+		if (character.GetIsOnGround() == true)
+		{
+			break;
+		}
 	}
     character.UpdateAnimation();
 	camera.Update(character.GetX(), character.GetY());

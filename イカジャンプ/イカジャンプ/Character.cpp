@@ -79,7 +79,7 @@ void Character::Update()
     else if (playerX > previousX) facingLeft = false;
 
     const bool jumpPressed = CheckHitKey(KEY_INPUT_SPACE) || CheckHitKey(KEY_INPUT_UP);
-    // 接地中に押し始めた時刻を記録し、最大3秒までためる。
+    // 接地中に押し始めた時刻を記録し、最大1.5秒までためる。
     if (onGround && jumpPressed)
     {
         if (!isCharging)
@@ -88,16 +88,16 @@ void Character::Update()
             isCharging = true;
         }
         PushCount = GetNowCount() - PushStartTime;
-        if (PushCount > 3000) PushCount = 3000;
+        if (PushCount > 1500) PushCount = 1500;
     }
     else if (isCharging)
     {
         if (onGround && !jumpPressed)
         {
             PushCount = GetNowCount() - PushStartTime;
-            if (PushCount > 3000) PushCount = 3000;
+            if (PushCount > 1500) PushCount = 1500;
             // キーを離した時点のため時間に応じて、上向きの初速を9から15.5まで変える。
-            velocityY = -(9.0f + 6.5f * (PushCount / 3000.0f));
+            velocityY = -(9.0f + 6.5f * (PushCount / 1500.0f));
             onGround = false;
         }
         isCharging = false;
@@ -126,7 +126,6 @@ void Character::CheckLanding(float left, float right, float top)
     }
     if (!onGround)
     {
-        isCharging = false;
         state = velocityY < 0.0f ? State::Jump : State::Fall;
     }
 }
@@ -143,6 +142,11 @@ float Character::GetY() const
 bool Character::GetIsGameOver() const
 {
     return IsGameOver;
+}
+
+bool Character::GetIsOnGround() const
+{
+    return onGround;
 }
   
 
