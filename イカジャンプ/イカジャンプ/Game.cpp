@@ -36,7 +36,10 @@ void Game::Update()
 {
 	character.Update();
 	// 着地で位置と動作が変わるため、アニメーションとカメラは判定後に更新する。
-	character.CheckLanding(grounds[0].GetLeft(), grounds[0].GetRight(), grounds[0].GetTop());
+	for (int i = 0; i < 4; i++)
+	{
+		character.CheckLanding(grounds[i].GetLeft(), grounds[i].GetRight(), grounds[i].GetTop());
+	}
     character.UpdateAnimation();
 	camera.Update(character.GetX(), character.GetY());
 }
