@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="イカジャンプ/イカジャンプ.vcxproj" />
+  <Project Path="CloverJump/CloverJump.vcxproj" Id="2fe056bf-b700-4951-9360-582ad6a87c15" />
 </Solution>

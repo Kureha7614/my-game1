@@ -15,6 +15,7 @@ private:
 	Camera camera;
 	float lastLandedTop = 0;
 	int highestGroundY = 0;	
+	int selectedButton = 0;
 public:
 	enum Titol
 	{

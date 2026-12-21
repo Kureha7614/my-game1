@@ -1,1 +1,12 @@
 .vs/
+
+# ビルドで自動で作られるもの
+x64/
+Debug/
+Release/
+
+# NuGet で復元できるもの（DxLib）
+packages/
+
+# 実行時のログ
+Log.txt
