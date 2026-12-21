@@ -124,6 +124,7 @@ void Character::CheckLanding(float left, float right, float top)
         onGround = true;
         state = movingHorizontally ? State::Run : State::Idle;
     }
+    // ‚½‚ß‚Í‚±‚±‚Å‚ÍÁ‚³‚È‚¢B•Ê‚Ì‘«ê‚É—§‚Á‚Ä‚¢‚é‚Æ‚«‚àÁ‚¦‚Ä‚µ‚Ü‚¤‚½‚ßAUpdate‚É”C‚¹‚éB
     if (!onGround)
     {
         state = velocityY < 0.0f ? State::Jump : State::Fall;

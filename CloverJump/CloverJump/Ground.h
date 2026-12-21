@@ -1,10 +1,12 @@
 #pragma once
 #include"DxLib.h"
+// 足場1個の位置と画像を持つ。
 class Ground
 {
 private:
 	int width = 200;
 	int height = 100;
+	// 画像の左上のワールド座標
 	int x = 140;
 	int y = 750;
 	int imageHandle = -1;
