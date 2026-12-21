@@ -34,6 +34,16 @@ void Game::Load()
 	character.Load();
 }
 
+void Game::Reset()
+{
+	// Loadで画像を読み込み直すため、先に全部消してメモリにたまらないようにする。
+	InitGraph();
+	grounds.clear();
+	camera = Camera();
+	character = Character();
+	Load();
+}
+
 void Game::Draw()
 {
 	background.Draw();
@@ -64,12 +74,35 @@ void Game::Draw()
 		}
 		character.Draw(camera.GetY());
 	}
+	else if (titol == GameOver)
+	{
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, 150);
+		DrawBox(120, 220, 340, 490, GetColor(0, 0, 0), TRUE);
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+		DrawString(160, 250, "ゲームオーバー", GetColor(255, 0, 0));
+		DrawString(160, 350, "リスタート", GetColor(0, 255, 0));
+		DrawString(160, 450, "タイトルへ", GetColor(0, 255, 0));
+
+		if (selectedButton == 1)
+		{
+			DrawString(140, 450, "→", GetColor(255, 255, 255));
+		}
+		else if (selectedButton == 0)
+		{
+			DrawString(140, 350, "→", GetColor(255, 255, 255));
+		}
+	}
 
 }
 
 void Game::Update()
 {
-	if (titol == Gametitol)
+	// 押しっぱなしで次の画面のボタンまで決定しないよう、Enterは押した瞬間だけ反応させる。
+	const bool isEnterPressed = CheckHitKey(KEY_INPUT_RETURN) != 0;
+	const bool enterDown = isEnterPressed && wasEnterPressed == false;
+	wasEnterPressed = isEnterPressed;
+
+	if (titol == Gametitol || titol == GameOver)
 	{
 		// WとSで選ぶ。
 		if (CheckHitKey(KEY_INPUT_W))
@@ -82,13 +115,18 @@ void Game::Update()
 		}
 
 		// Enterで決定する。
-		if (CheckHitKey(KEY_INPUT_RETURN) && selectedButton == 0)
+		if (enterDown && selectedButton == 0)
 		{
+			Reset();
 			titol = GameScene;
 		}
-		else if (CheckHitKey(KEY_INPUT_RETURN) && selectedButton == 1)
+		else if (enterDown && selectedButton == 1 && titol == Gametitol)
 		{
 			IsQuit = true;
+		}
+		else if (enterDown && selectedButton == 1 && titol == GameOver)
+		{
+			titol = Gametitol;
 		}
 	}
 	else if (titol == GameScene)
@@ -116,5 +154,10 @@ void Game::Update()
 		}
 		character.UpdateAnimation();
 		camera.Update(character.GetX(), character.GetY());
+
+		if (character.GetIsGameOver() == true)
+		{
+			titol = GameOver;
+		}
 	}
 }
