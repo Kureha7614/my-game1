@@ -3,6 +3,7 @@
 
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 {
+    SetMainWindowText("クローバージャンプ");
     ChangeWindowMode(TRUE);
     SetGraphMode(480, 854, 32);
     // 垂直同期を待たず、経過時間を使って更新のタイミングを決める。
