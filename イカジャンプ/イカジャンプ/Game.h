@@ -4,12 +4,13 @@
 #include"Ground.h"
 #include"Character.h"
 #include"Camera.h"
+#include<vector>
 // 背景・足場・キャラクターの読み込み、更新、描画をまとめる。
 class Game
 {
 private:
 	BackGround background;
-	Ground ground;
+	std::vector<Ground>grounds;
 	Character character;
 	Camera camera;
 public:

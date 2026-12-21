@@ -11,3 +11,9 @@ void Ground::Draw(float cameraY)
 	DrawExtendGraph(x, y - cameraY, x + width, y + height - cameraY, imageHandle, TRUE);
 
 }
+
+void Ground::SetPosition(int newX, int newY)
+{
+	x = newX;
+	y = newY;
+}
