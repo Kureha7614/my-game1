@@ -7,17 +7,20 @@ bool Game::GetIsQuit() const
 
 void Game::SetTitol(Titol titol)
 {
-	this->titol = titol; 
+	this->titol = titol;
 }
 
 void Game::Load()
 {
 	background.Load();
+	// 一番下の足場は、開始時にキャラクターが立つので位置を固定する。
 	Ground first;
 	first.Load();
 	first.SetPosition(140, 750);
 	int lastY = 750;
 	grounds.push_back(first);
+	// 残りの足場は、1つ下の足場から150から210px上に置く。最大のジャンプ（約232px）で必ず届く。
+	// 足場の幅が200pxなので、xを280までにすると画面（幅480px）からはみ出さない。
 	for (int i = 0; i < 3; i++)
 	{
 		Ground ground;
@@ -40,9 +43,9 @@ void Game::Draw()
 		SetDrawBlendMode(DX_BLENDMODE_ALPHA, 150);
 		DrawBox(120, 220, 340, 490, GetColor(0, 0, 0), TRUE);
 		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
-		DrawString(160, 250, "クローバージャンプ", GetColor(255, 255, 255));   
-		DrawString(160, 350, "スタート", GetColor(0, 255, 0));  
-		DrawString(160, 450, "やめる", GetColor(0, 255, 0)); 
+		DrawString(160, 250, "クローバージャンプ", GetColor(255, 255, 255));
+		DrawString(160, 350, "スタート", GetColor(0, 255, 0));
+		DrawString(160, 450, "やめる", GetColor(0, 255, 0));
 
 		if (selectedButton == 1)
 		{
@@ -61,14 +64,14 @@ void Game::Draw()
 		}
 		character.Draw(camera.GetY());
 	}
-	
+
 }
 
 void Game::Update()
 {
 	if (titol == Gametitol)
 	{
-		// W・S で選ぶ
+		// WとSで選ぶ。
 		if (CheckHitKey(KEY_INPUT_W))
 		{
 			selectedButton = 0;
@@ -78,7 +81,7 @@ void Game::Update()
 			selectedButton = 1;
 		}
 
-		// Enter で決定する
+		// Enterで決定する。
 		if (CheckHitKey(KEY_INPUT_RETURN) && selectedButton == 0)
 		{
 			titol = GameScene;
@@ -95,8 +98,10 @@ void Game::Update()
 		for (int i = 0; i < grounds.size(); i++)
 		{
 			character.CheckLanding(grounds[i].GetLeft(), grounds[i].GetRight(), grounds[i].GetTop());
+			// CheckLandingは呼ぶたびに接地をリセットするため、着地したら残りの足場は調べない。
 			if (character.GetIsOnGround() == true)
 			{
+				// 前より上の足場に着地したときだけ、一番上に足場を1個増やす。
 				if (grounds[i].GetTop() < lastLandedTop)
 				{
 					Ground ground;
