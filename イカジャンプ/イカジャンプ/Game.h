@@ -13,6 +13,8 @@ private:
 	std::vector<Ground>grounds;
 	Character character;
 	Camera camera;
+	float lastLandedTop = 0;
+	int highestGroundY = 0;	
 public:
 	enum Titol
 	{
